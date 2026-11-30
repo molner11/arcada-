@@ -212,7 +212,7 @@ function vib(t){if(!tg||!tg.HapticFeedback)return;if(t=='ok')tg.HapticFeedback.n
 function addHist(game,res){db.hist.unshift({g:game,r:res});if(db.hist.length>15)db.hist.pop()}
 function loss(amt){db.cb=+(db.cb+amt*0.05).toFixed(1)}
 
-function setU(){let v=document.getElementById('ni').value.trim()||'Босс';db.n=v;db.c=v[0].toUpperCase();document.getElementById('nm').style.display='none';vib('ok');ren()}
+function setU(){let v=document.getElementById('ni').value.trim()||'Босс';db.n=v;db.c=v.charAt(0).toUpperCase();document.getElementById('nm').style.display='none';vib('ok');ren()}
 function nv(t,b){['tg','tc','tb','tp'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none');document.querySelectorAll('.nb').forEach(x=>x.classList.remove('act'));document.getElementById(b).classList.add('act');if(t=='tg')goHub();ren()}
 function openG(g){document.getElementById('hub').style.display='none';['st','rc','up','cr','cw','mn','pl'].forEach(x=>document.getElementById('g-'+x).style.display=x==g?'block':'none');vib('tap');ren()}
 function goHub(){if(crOn||rcOn||mnOn||cwP!=-1)return;['st','rc','up','cr','cw','mn','pl'].forEach(x=>document.getElementById('g-'+x).style.display='none');document.getElementById('hub').style.display='block'}
