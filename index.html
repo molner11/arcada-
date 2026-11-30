@@ -6,257 +6,300 @@
 <title>Arcade Hub Pro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0b0f19;color:#fff;padding-bottom:75px;overflow-x:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#131a2a;border-bottom:1px solid #222d47;position:sticky;top:0;z-index:10}
-.bal{background:#1e293b;padding:6px 12px;border-radius:12px;font-weight:700;color:#38bdf8;border:1px solid #38bdf844}
+body{background:#0f1221;color:#fff;padding-bottom:82px;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#161a2e;border-bottom:1px solid #252b48;position:sticky;top:0;z-index:20}
+.pill{background:#232946;padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.cur-dot{background:#3b82f6;color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.live{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;background:#121526;border-bottom:1px solid #1e243d;align-items:center}
+.live-tag{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:800;color:#10b981;letter-spacing:1px}
+.l-item{background:#181c30;border:1px solid #262c4a;border-radius:10px;padding:5px 10px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px}
 .page{display:none;padding:14px}.page.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#131a2a;border:1px solid #222d47;border-radius:14px;padding:14px;text-align:center}
-.btn{background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:700;width:100%;margin-top:8px;cursor:pointer}
-.btn:disabled{opacity:.4}
-.btn-g{background:#16a34a}.btn-r{background:#dc2626}.btn-s{background:#334155;padding:6px 10px;width:auto}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#131a2a;display:flex;border-top:1px solid #222d47;z-index:20}
-.nav button{flex:1;background:none;border:none;color:#64748b;padding:10px 4px;font-size:11px;font-weight:700}
-.nav button.active{color:#38bdf8}
-.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-.modal.open{display:flex}
-.m-box{background:#131a2a;border:1px solid #38bdf8;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
-input{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#0b0f19;color:#fff;margin:10px 0;text-align:center;font-size:16px}
+.banner{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.card{background:#181c30;border:1px solid #262c4a;border-radius:16px;padding:14px;margin-bottom:12px}
+.g-card{border-radius:16px;padding:14px;position:relative;min-height:115px;display:flex;flex-direction:column;justify-content:space-between}
+.online{background:#0006;padding:3px 8px;border-radius:12px;font-size:10px;width:fit-content}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.btn{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:none;padding:10px;border-radius:12px;font-weight:700;width:100%;margin-top:8px;font-size:13px}
+.btn:disabled{opacity:.4}.btn-dark{background:#252b48}.btn-green{background:#10b981}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#161a2e;display:flex;border-top:1px solid #252b48;z-index:30;padding:6px 0}
+.nav button{flex:1;background:none;border:none;color:#64748b;font-size:11px;font-weight:700;padding:6px}
+.nav button.active{color:#818cf8}
+.mode-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.m-btn{background:#181c30;border:1px solid #262c4a;color:#94a3b8;padding:12px;border-radius:14px;font-weight:800;font-size:14px}
+.m-btn.active{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-color:#818cf8}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-.tab{background:#1e293b;color:#94a3b8;border:none;padding:6px 12px;border-radius:20px;font-size:12px;white-space:nowrap}
-.tab.active{background:#38bdf8;color:#0b0f19;font-weight:700}
-.bet-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
-.slot-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
-.cell{background:#1e293b;border-radius:6px;padding:8px 0;font-size:18px;text-align:center}
-.mine-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-.log{font-size:12px;padding:6px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between}
+.tab{background:#1e233d;color:#94a3b8;border:none;padding:7px 14px;border-radius:20px;font-size:12px;white-space:nowrap}
+.tab.active{background:#6366f1;color:#fff;font-weight:700}
+.r-blue{background:linear-gradient(180deg,#1e3a8a66,#181c30);border:1px solid #3b82f666}
+.r-purp{background:linear-gradient(180deg,#581c8766,#181c30);border:1px solid #a855f766}
+.r-pink{background:linear-gradient(180deg,#83184377,#181c30);border:1px solid #ec489988}
+.r-gold{background:linear-gradient(180deg,#78350f77,#181c30);border:1px solid #f59e0b99}
+.tape-wrap{position:relative;overflow:hidden;background:#111424;border-radius:14px;padding:12px 0;margin:12px 0;border:1px solid #2e3659}
+.tape-pin{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#818cf8;z-index:5}
+.tape{display:flex;gap:8px}.t-item{min-width:86px;height:86px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;text-align:center;padding:4px}
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.modal.open{display:flex}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid #2e3659;background:#0f1221;color:#fff;margin:10px 0;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #232946;font-size:13px}
 </style>
 </head>
 <body>
 <div class="top">
-  <div><b id="u-name">Игрок</b> <span id="u-rank" style="font-size:11px;color:#f59e0b">Новичок</span></div>
-  <div class="bal"><span id="u-bal">0</span> <span id="u-cur">?</span></div>
+  <div style="font-weight:800;font-size:16px">Arcade<span style="color:#818cf8">Hub</span></div>
+  <div class="pill"><span class="cur-dot" id="u-cur">?</span><span id="u-bal">0</span></div>
+  <div id="u-lvl" style="font-size:11px;background:#232946;padding:5px 10px;border-radius:12px;color:#a5b4fc" onclick="openVip()">Новичок</div>
 </div>
-<div id="name-modal" class="modal">
-  <div class="m-box">
+<div class="live" id="live-bar"></div>
+<div id="m-name" class="modal">
+  <div class="card" style="width:100%;max-width:330px;text-align:center">
     <h3>Как тебя зовут?</h3>
-    <p style="font-size:12px;color:#94a3b8;margin-top:6px">Первая буква станет твоей валютой!</p>
-    <input id="name-inp" placeholder="Введи имя..." maxlength="16">
-    <button class="btn" onclick="saveName()">Начать игру</button>
+    <p style="font-size:12px;color:#94a3b8;margin-top:6px">Первая буква станет твоей игровой валютой</p>
+    <input id="inp-name" placeholder="Введи имя..." maxlength="15">
+    <button class="btn" onclick="setName()">Войти в игру</button>
   </div>
+</div>
+<div id="m-vip" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="card" style="width:100%;max-width:360px;max-height:80vh;overflow-y:auto" id="vip-box"></div>
 </div>
 <div id="p-games" class="page active">
-  <div id="hub-list" class="grid"></div>
-  <div id="game-box" style="display:none">
-    <button class="btn btn-s" onclick="backHub()">← Все игры</button>
-    <div id="game-area" class="card" style="margin-top:10px"></div>
+  <div id="hub-wrap">
+    <div class="banner"><div style="font-size:11px;opacity:.85">● Еженедельный ивент</div><h3 style="margin:4px 0">Розыгрыш NFT и Бонусов</h3><button class="btn" style="background:#fff;color:#4f46e5;width:auto;padding:7px 14px" onclick="nav('bonus',document.querySelectorAll('.nav button'))">Забрать награды ></button></div>
+    <div id="hub-grid" class="grid2"></div>
   </div>
+  <div id="game-view" style="display:none"><button class="btn btn-dark" style="width:auto;padding:7px 14px;margin-bottom:10px" onclick="exitGame()">← Все игры</button><div id="game-box" class="card"></div></div>
 </div>
 <div id="p-cases" class="page">
-  <div id="case-cats" class="tabs"></div>
-  <div id="case-list" class="grid"></div>
+  <div class="mode-sw"><button id="sw-gift" class="m-btn active" onclick="setGroup('gift')">🎁 Подарки</button><button id="sw-cs" class="m-btn" onclick="setGroup('cs')">🔫 CS-скины</button></div>
+  <div id="case-tabs" class="tabs"></div><div id="case-grid" class="grid2"></div><div id="case-open" style="display:none"></div>
 </div>
-<div id="p-bonus" class="page"></div>
-<div id="p-prof" class="page"></div>
+<div id="p-bonus" class="page"></div><div id="p-prof" class="page"></div>
 <div class="nav">
-  <button class="active" onclick="go('games',this)">🎮 Игры</button>
-  <button onclick="go('cases',this)">📦 Кейсы</button>
-  <button onclick="go('bonus',this)">🎁 Бонусы</button>
-  <button onclick="go('prof',this)">👤 Профиль</button>
+  <button class="active" onclick="nav('games',this)">🎮 Игры</button><button onclick="nav('cases',this)">📦 Кейсы</button>
+  <button onclick="nav('bonus',this)">🎁 Бонусы</button><button onclick="nav('prof',this)">👤 Профиль</button>
 </div>
 <script>
-const DEF = {name:'',cur:'',bal:0,loss:0,friends:0,bank:0,bankDay:'',daily:'',promos:[],inv:[],hist:[]};
-let st = JSON.parse(localStorage.getItem('ahp_v2') || 'null') || DEF;
-let bet = 20, cat = 'Все', crashInt = null, crashMul = 1, cowStep = 0, mines = [], mOpen = 0, mActive = false;
+const DEF = {name:'',cur:'',bal:0,turn:0,loss:0,rake:0,friends:0,bank:0,bankDay:'',dGift:'',dCs:'',promos:[],inv:[],hist:[]};
+let st = JSON.parse(localStorage.getItem('ahp_v4') || 'null') || DEF;
+let bet = 20, cGrp = 'gift', cCat = 'Все', crInt = null, crMul = 1, cwStep = 0, mnArr = [], mnOpen = 0, mnOn = false;
 
-const GAMES = [
-  {id:'storm',n:'⚡ Шторм',d:'Слот 6×5 • 8+ совпадений'},
-  {id:'flight',n:'✈️ Рейс',d:'Полёт над океаном'},
-  {id:'upg',n:'🔫 Апгрейд',d:'Шанс 50% на 2.2x'},
-  {id:'crash',n:'🚀 Ракетка',d:'Успей забрать икс'},
-  {id:'cow',n:'🐮 Коровка',d:'5 полос дороги'},
-  {id:'mines',n:'💣 Мины',d:'Поле 5×5 • 4 бомбы'},
-  {id:'plinko',n:'⚪ Плинко',d:'Лунки до 5.0x'}
+const LVLS = [
+  {n:'Новичок',min:0,rb:0.15,cb:5},{n:'Iron',min:2000,rb:0.3,cb:5.5},{n:'Bronze',min:10000,rb:0.45,cb:6},
+  {n:'Silver',min:30000,rb:0.6,cb:7},{n:'Gold',min:80000,rb:0.75,cb:7.5},{n:'Platinum',min:200000,rb:0.9,cb:8},
+  {n:'Diamond',min:500000,rb:1.2,cb:8.5},{n:'Obsidian',min:1000000,rb:1.5,cb:9}
 ];
 
 const CASES = [
-  {id:'sp1',c:'Спорт',n:'Бутсы Старт',p:40,items:[['⚽ Мяч',25],['👟 Бутсы',55],['🏆 Кубок',110]]},
-  {id:'sp2',c:'Спорт',n:'Чемпион Лиги',p:150,items:[['🥊 Перчатки',100],['🥇 Медаль',220],['🏅 Золотой мяч',450]]},
-  {id:'pr1',c:'Профессии',n:'Офис и Код',p:60,items:[['☕ Кофе',35],['💻 Ноутбук',85],['🚀 Стартап',180]]},
-  {id:'pr2',c:'Профессии',n:'Магнат',p:200,items:[['💼 Кейс',130],['🏢 Офис',290],['🛥️ Яхта',600]]},
-  {id:'tc1',c:'Техника',n:'Гаджеты',p:90,items:[['🎧 Наушники',60],['⌚ Смарт-часы',130],['📱 Pro Max',260]]},
-  {id:'tc2',c:'Техника',n:'Киберпанк',p:250,items:[['🎮 Консоль',160],['🖥️ ПК 5090',380],['🤖 Дрон AI',750]]},
-  {id:'cn1',c:'Страны',n:'Евротур',p:80,items:[['🥐 Париж',50],['🍕 Рим',115],['🏰 Лондон',220]]},
-  {id:'cn2',c:'Страны',n:'Мировой вояж',p:220,items:[['🗽 Нью-Йорк',150],['🗻 Токио',320],['🏝️ Мальдивы',680]]},
-  {id:'ex1',c:'Особые',n:'Мистика',p:120,items:[['🔮 Шар',75],['💎 Кристалл',190],['👑 Корона',400]]},
-  {id:'ex2',c:'Особые',n:'Легенда 99',p:500,items:[['⚡ Молния',320],['🐉 Дракон',750],['🌌 Артефакт',1600]]}
+  {id:'fgift',g:'gift',c:'Бесплатные',n:'Подарок дня',p:0,type:'daily_g',img:'🎁',it:[
+    {n:'Бонус баланса',p:15,r:'r-blue',i:'💎'},{n:'Мишка',p:24,r:'r-blue',i:'🧸'},{n:'Сердце',p:24,r:'r-blue',i:'💝'},
+    {n:'Роза',p:40,r:'r-purp',i:'🌹'},{n:'Ракета',p:80,r:'r-pink',i:'🚀'},{n:'Chill Flame',p:160,r:'r-gold',i:'🔥'}
+  ]},
+  {id:'fnft',g:'gift',c:'Бесплатные',n:'NFT-кейс (2 друга)',p:0,type:'nft',img:'🦩',it:[
+    {n:'Кофе Стартап',p:90,r:'r-blue',i:'☕'},{n:'Кекс NFT',p:150,r:'r-purp',i:'🧁'},
+    {n:'Розовый Фламинго',p:300,r:'r-pink',i:'🦩'},{n:'Золотой Пепе',p:650,r:'r-gold',i:'🐸'}
+  ]},
+  {id:'bf1',g:'gift',c:'Чёрная пятница',n:'Чёрная пятница',p:75,img:'👜',it:[
+    {n:'Шампанское',p:45,r:'r-blue',i:'🍾'},{n:'Цилиндр Босса',p:95,r:'r-purp',i:'🎩'},
+    {n:'Сумка Birkin',p:190,r:'r-pink',i:'👜'},{n:'Алмаз 99',p:420,r:'r-gold',i:'💠'}
+  ]},
+  {id:'gta1',g:'gift',c:'GTA VI',n:'Vice City GTA VI',p:120,img:'🌴',it:[
+    {n:'Неон Очки',p:65,r:'r-blue',i:'🕶️'},{n:'Спорткар Вайс',p:140,r:'r-purp',i:'🏎️'},
+    {n:'Пентхаус Пляж',p:290,r:'r-pink',i:'🏙️'},{n:'Вертолёт Босса',p:620,r:'r-gold',i:'🚁'}
+  ]},
+  {id:'sp1',g:'gift',c:'Спорт',n:'Road to 99 FC',p:60,img:'⚽',it:[
+    {n:'Мяч Лиги',p:30,r:'r-blue',i:'⚽'},{n:'Бутсы Карбон',p:70,r:'r-purp',i:'👟'},
+    {n:'Кубок Чемпионов',p:150,r:'r-pink',i:'🏆'},{n:'Золотой мяч 99',p:340,r:'r-gold',i:'🏅'}
+  ]},
+  {id:'tc1',g:'gift',c:'Техника',n:'Apple & Кибер',p:140,img:'📱',it:[
+    {n:'AirPods Max',p:80,r:'r-blue',i:'🎧'},{n:'Apple Watch Ultra',p:160,r:'r-purp',i:'⌚'},
+    {n:'iPhone 17 Pro',p:320,r:'r-pink',i:'📱'},{n:'Игровой ПК',p:700,r:'r-gold',i:'🖥️'}
+  ]},
+  {id:'fcs',g:'cs',c:'Бесплатные',n:'CS-кейс дня',p:0,type:'daily_cs',img:'📦',it:[
+    {n:'MAC-10 | Damask',p:14,r:'r-blue',i:'🔫'},{n:'Glock-18 | Rabbit',p:27,r:'r-blue',i:'🔫'},
+    {n:'USP-S | Alpine',p:81,r:'r-purp',i:'⚡'},{n:'M4A1-S | Solitude',p:113,r:'r-pink',i:'🔥'},{n:'M4A1-S | Mud-Spec',p:135,r:'r-gold',i:'👑'}
+  ]},
+  {id:'cs1',g:'cs',c:'Оружие CS',n:'Операция Браво',p:55,img:'🔫',it:[
+    {n:'R8 Revolver | Night',p:39,r:'r-blue',i:'🔫'},{n:'AK-47 | Wintergreen',p:65,r:'r-purp',i:'⚡'},
+    {n:'M4A1-S | Nitro',p:110,r:'r-pink',i:'🔥'},{n:'AWP | Dragon Lore',p:280,r:'r-gold',i:'🐉'}
+  ]},
+  {id:'cs2',g:'cs',c:'Особые',n:'Ножевой Кейс M9',p:220,img:'🗡️',it:[
+    {n:'SSG 08 | Dashed',p:110,r:'r-blue',i:'🔫'},{n:'Desert Eagle | Blaze',p:240,r:'r-purp',i:'🔥'},
+    {n:'Перчатки Спорт',p:460,r:'r-pink',i:'🧤'},{n:'Нож M9 Bayonet',p:950,r:'r-gold',i:'🗡️'}
+  ]}
 ];
-function save(){ localStorage.setItem('ahp_v2', JSON.stringify(st)); renderTop(); }
+function getLvl(){ let cur = LVLS; for(let l of LVLS) if(st.turn >= l.min) cur = l; return cur; }
 function today(){ return new Date().toLocaleDateString(); }
-function logAct(t, v){
-  st.hist.unshift({t, v});
-  if(st.hist.length > 15) st.hist.pop();
-  if(v < 0) st.loss += Math.abs(v);
+function timeToMidnight(){
+  let n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate()+1);
+  let s = Math.floor((m - n)/1000), h = String(Math.floor(s/3600)).padStart(2,'0'), mn = String(Math.floor((s%3600)/60)).padStart(2,'0'), sc = String(s%60).padStart(2,'0');
+  return `${h}:${mn}:${sc}`;
 }
-function renderTop(){
-  document.getElementById('u-name').innerText = st.name || 'Игрок';
+function save(){ localStorage.setItem('ahp_v4', JSON.stringify(st)); topUI(); }
+function pushLive(who, icon, val){
+  let bar = document.getElementById('live-bar');
+  let el = document.createElement('div'); el.className = 'l-item';
+  el.innerHTML = `<span>${icon}</span><b>${who}</b><span style="color:#10b981">+${val} ${st.cur}</span>`;
+  bar.insertBefore(el, bar.children); if(bar.children.length > 8) bar.lastChild.remove();
+}
+function addHist(t, v){ st.hist.unshift({t, v, d: new Date().toLocaleTimeString().slice(0,5)}); if(st.hist.length > 15) st.hist.pop(); }
+function topUI(){
   document.getElementById('u-bal').innerText = Math.floor(st.bal);
   document.getElementById('u-cur').innerText = st.cur || '?';
-  let r = st.bal >= 1500 ? 'Legend' : (st.bal >= 400 ? 'Iron' : 'Новичок');
-  document.getElementById('u-rank').innerText = '• ' + r;
+  document.getElementById('u-lvl').innerText = getLvl().n;
 }
-function saveName(){
-  let v = document.getElementById('name-inp').value.trim();
-  if(!v) return;
+function setName(){
+  let v = document.getElementById('inp-name').value.trim(); if(!v) return;
   st.name = v; st.cur = v.charAt(0).toUpperCase(); st.bal = 0;
-  document.getElementById('name-modal').classList.remove('open');
-  save(); initAll();
+  document.getElementById('m-name').classList.remove('open'); save(); initHub();
 }
-function go(p, el){
+function nav(p, el){
   document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
   document.getElementById('p-' + p).classList.add('active');
   document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
   if(el) el.classList.add('active');
-  if(p === 'cases') renderCases();
-  if(p === 'bonus') renderBonus();
-  if(p === 'prof') renderProf();
+  if(p==='cases') drawCases(); if(p==='bonus') drawBonus(); if(p==='prof') drawProf();
 }
-function renderCases(){
-  let cats = ['Все','Спорт','Профессии','Техника','Страны','Особые'];
-  document.getElementById('case-cats').innerHTML = cats.map(c =>
-    `<button class="tab ${cat===c?'active':''}" onclick="cat='${c}';renderCases()">${c}</button>`).join('');
-  let list = CASES.filter(x => cat === 'Все' || x.c === cat);
-  document.getElementById('case-list').innerHTML = list.map(x =>
-    `<div class="card"><b>${x.n}</b><div style="font-size:11px;color:#94a3b8;margin:4px 0">${x.c}</div>
-     <button class="btn" onclick="openCase('${x.id}')">Открыть за ${x.p} ${st.cur}</button></div>`).join('');
+function setGroup(g){
+  cGrp = g; cCat = 'Все';
+  document.getElementById('sw-gift').classList.toggle('active', g==='gift');
+  document.getElementById('sw-cs').classList.toggle('active', g==='cs');
+  drawCases();
 }
-function openCase(id){
+function caseBtnLabel(x){
+  if(x.type==='daily_g') return st.dGift===today() ? 'Через ' + timeToMidnight().slice(0,5) : 'Бесплатно';
+  if(x.type==='daily_cs') return st.dCs===today() ? 'Через ' + timeToMidnight().slice(0,5) : 'Скин ждёт';
+  if(x.type==='nft') return st.friends>=2 ? 'Подарок ждёт' : `Друзья ${st.friends}/2`;
+  return `${x.p} ${st.cur}`;
+}
+function drawCases(){
+  document.getElementById('case-open').style.display='none'; document.getElementById('case-grid').style.display='grid';
+  let list = CASES.filter(x => x.g === cGrp);
+  let cats = ['Все', ...new Set(list.map(x => x.c))];
+  document.getElementById('case-tabs').innerHTML = cats.map(c => `<button class="tab ${cCat===c?'active':''}" onclick="cCat='${c}';drawCases()">${c}</button>`).join('');
+  document.getElementById('case-grid').innerHTML = list.filter(x => cCat==='Все'||x.c===cCat).map(x =>
+    `<div class="card" style="text-align:center;margin:0"><div style="font-size:40px">${x.img}</div><b>${x.n}</b>
+     <div style="font-size:11px;color:#94a3b8;margin:4px 0">${x.c}</div>
+     <button class="btn" onclick="viewCase('${x.id}')">${caseBtnLabel(x)}</button></div>`).join('');
+}
+function viewCase(id){
   let cs = CASES.find(x => x.id === id);
-  if(st.bal < cs.p) return alert('Не хватает валюты!');
-  st.bal -= cs.p;
-  let r = Math.random(), idx = r < 0.6 ? 0 : (r < 0.9 ? 1 : 2);
-  let drop = cs.items[idx];
-  st.inv.push({n:drop[0], p:drop[1]});
-  logAct('Кейс: ' + cs.n, -cs.p); save();
-  alert('Выпало: ' + drop[0] + ' (цена ' + drop[1] + ' ' + st.cur + ')! Добавлено на склад.');
+  document.getElementById('case-grid').style.display='none';
+  let v = document.getElementById('case-open'); v.style.display='block';
+  v.innerHTML = `<button class="btn btn-dark" style="width:auto;padding:7px 14px;margin-bottom:10px" onclick="drawCases()">← Кейсы</button>
+    <div class="card" style="text-align:center"><h3>${cs.img} ${cs.n}</h3>
+    <div class="tape-wrap"><div class="tape-pin"></div><div id="tape-el" class="tape">${cs.it.map(i=>`<div class="t-item ${i.r}"><div>${i.i}</div><b>${i.p} ${st.cur}</b></div>`).join('')}</div></div>
+    <button id="spin-btn" class="btn" onclick="spinCase('${cs.id}')">Открыть (${caseBtnLabel(cs)})</button></div>
+    <b style="font-size:14px">Что может выпасть:</b>
+    <div class="grid3">${cs.it.map(i=>`<div class="card ${i.r}" style="padding:10px;margin:0;text-align:center"><div style="font-size:26px">${i.i}</div><div style="font-size:11px;margin:4px 0">${i.n}</div><b>${i.p} ${st.cur}</b></div>`).join('')}</div>`;
 }
-function chBet(d){ bet = Math.max(20, bet + d); let b = document.getElementById('b-val'); if(b) b.innerText = bet; }
-function betUI(){ return `<div class="bet-row"><button class="btn btn-s" onclick="chBet(-10)">-10</button><b>Ставка: <span id="b-val">${bet}</span> ${st.cur}</b><button class="btn btn-s" onclick="chBet(10)">+10</button></div>`; }
-function backHub(){ clearInterval(crashInt); document.getElementById('hub-list').style.display='grid'; document.getElementById('game-box').style.display='none'; }
+function spinCase(id){
+  let cs = CASES.find(x => x.id === id), d = today();
+  if(cs.type==='daily_g'){ if(st.dGift===d) return alert('Приходи после 00:00!'); st.dGift=d; }
+  else if(cs.type==='daily_cs'){ if(st.dCs===d) return alert('Приходи после 00:00!'); st.dCs=d; }
+  else if(cs.type==='nft'){ if(st.friends<2) return alert('Пригласи 2 друзей во вкладке Бонусы!'); st.friends-=2; }
+  else { if(st.bal < cs.p) return alert('Мало валюты!'); st.bal -= cs.p; st.turn += cs.p; st.rake += cs.p*(getLvl().rb/100); addHist('Кейс: '+cs.n, -cs.p); }
+  save(); document.getElementById('spin-btn').disabled = true;
+  let win = cs.it[Math.floor(Math.random()*cs.it.length)], strip = [];
+  for(let k=0; k<26; k++) strip.push(k===22 ? win : cs.it[Math.floor(Math.random()*cs.it.length)]);
+  let tp = document.getElementById('tape-el');
+  tp.style.transition = 'none'; tp.style.transform = 'translateX(0px)';
+  tp.innerHTML = strip.map(i=>`<div class="t-item ${i.r}"><div>${i.i}</div><b>${i.p} ${st.cur}</b></div>`).join('');
+  setTimeout(()=>{ tp.style.transition='transform 2.6s cubic-bezier(.12,.8,.24,1)'; tp.style.transform='translateX(-1920px)'; }, 40);
+  setTimeout(()=>{ st.inv.push(win); pushLive(st.name, win.i, win.p); save(); alert('Выпало: ' + win.n + ' (' + win.p + ' ' + st.cur + ')!'); document.getElementById('spin-btn').disabled=false; }, 2750);
+}
+const GAMES = [
+  {id:'upg',n:'🔫 Апгрейд',on:577,bg:'linear-gradient(135deg,#991b1b,#d97706)'},
+  {id:'storm',n:'⚡ Шторм',on:30,bg:'linear-gradient(135deg,#581c87,#9333ea)'},
+  {id:'flight',n:'✈️ Рейс',on:142,bg:'linear-gradient(135deg,#0369a1,#0284c7)'},
+  {id:'crash',n:'🚀 Ракетка',on:215,bg:'linear-gradient(135deg,#312e81,#4f46e5)'},
+  {id:'cow',n:'🐮 Коровка',on:89,bg:'linear-gradient(135deg,#065f46,#059669)'},
+  {id:'mines',n:'💣 Мины',on:164,bg:'linear-gradient(135deg,#1e293b,#475569)'},
+  {id:'plinko',n:'⚪ Плинко',on:73,bg:'linear-gradient(135deg,#831843,#db2777)'}
+];
+function chBet(d){ bet = Math.max(20, bet + d); let e = document.getElementById('bv'); if(e) e.innerText = bet; }
+function betBar(){ return `<div style="display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0"><button class="btn btn-dark" style="width:auto;margin:0" onclick="chBet(-10)">-10</button><b>Ставка: <span id="bv">${bet}</span> ${st.cur}</b><button class="btn btn-dark" style="width:auto;margin:0" onclick="chBet(10)">+10</button></div>`; }
+function exitGame(){ clearInterval(crInt); document.getElementById('hub-wrap').style.display='block'; document.getElementById('game-view').style.display='none'; }
 function openGame(id){
-  document.getElementById('hub-list').style.display='none';
-  document.getElementById('game-box').style.display='block';
-  let a = document.getElementById('game-area');
-  if(id==='storm') a.innerHTML = `<h3>⚡ Шторм 6×5</h3>${betUI()}<label style="font-size:12px"><input type="checkbox" id="s-2x" style="width:auto"> 2x Шанс (ставка ×1.5)</label><div id="s-grid" class="slot-grid"></div><div id="s-res"></div><button class="btn" onclick="playStorm(1)">Крутить</button><button class="btn btn-g" onclick="playStorm(5)">Бонус 5 спинов (×4)</button>`;
-  if(id==='flight') a.innerHTML = `<h3>✈️ Рейс</h3>${betUI()}<label style="font-size:12px"><input type="checkbox" id="f-sea" style="width:auto"> Посадка на воду (+50% ставки)</label><div id="f-res" style="margin:12px 0">Готов к вылету!</div><button class="btn" onclick="playFlight()">Взлёт!</button>`;
-  if(id==='upg') a.innerHTML = `<h3>🔫 Апгрейд (50% → 2.2x)</h3>${betUI()}<div id="u-res" style="margin:10px 0">Купи ствол за ставку и улучши!</div><button class="btn" onclick="playUpg()">Апгрейд ставки</button>`;
-  if(id==='crash') a.innerHTML = `<h3>🚀 Ракетка</h3>${betUI()}<h2 id="c-mul" style="margin:12px 0;color:#38bdf8">1.00x</h2><button id="c-btn" class="btn" onclick="startCrash()">Старт</button>`;
-  if(id==='cow') a.innerHTML = `<h3>🐮 Коровка</h3>${betUI()}<div id="cw-res" style="margin:10px 0">Полоса: 0 / 5 (1.0x)</div><button class="btn" onclick="stepCow()">Шаг вперёд</button><button class="btn btn-g" onclick="takeCow()">Забрать</button>`;
-  if(id==='mines') a.innerHTML = `<h3>💣 Мины 5×5</h3>${betUI()}<div id="m-grid" class="mine-grid"></div><button class="btn" onclick="startMines()">Новая игра</button><button class="btn btn-g" onclick="cashMines()">Забрать</button>`;
-  if(id==='plinko') a.innerHTML = `<h3>⚪ Плинко</h3>${betUI()}<div id="pl-res" style="margin:12px 0">Лунки: 2.5x | 1.2x | 0.5x | 1.2x | 5.0x</div><button class="btn" onclick="playPlinko()">Бросить шар</button>`;
+  document.getElementById('hub-wrap').style.display='none'; document.getElementById('game-view').style.display='block';
+  let b = document.getElementById('game-box');
+  if(id==='storm') b.innerHTML = `<h3>⚡ Шторм 6×5</h3>${betBar()}<label style="font-size:12px"><input type="checkbox" id="s2x" style="width:auto"> 2x Шанс (ставка ×1.5)</label><div id="sg" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0"></div><div id="sr"></div><button class="btn" onclick="runStorm(1)">Крутить</button><button class="btn btn-green" onclick="runStorm(5)">Бонус 5 спинов (×4)</button>`;
+  if(id==='flight') b.innerHTML = `<h3>✈️ Рейс</h3>${betBar()}<label style="font-size:12px"><input type="checkbox" id="fsea" style="width:auto"> Посадка на воду (+50%)</label><div id="fr" style="margin:12px 0">Готов к вылету!</div><button class="btn" onclick="runFlight()">Взлёт</button>`;
+  if(id==='upg') b.innerHTML = `<h3>🔫 Апгрейд (50% → 2.2x)</h3>${betBar()}<div id="ur" style="margin:10px 0">Шанс успеха 50%</div><button class="btn" onclick="runUpg()">Апгрейд ставки</button>`;
+  if(id==='crash') b.innerHTML = `<h3>🚀 Ракетка</h3>${betBar()}<h2 id="cm" style="margin:12px 0;color:#818cf8">1.00x</h2><button id="cb" class="btn" onclick="runCrash()">Старт</button>`;
+  if(id==='cow') b.innerHTML = `<h3>🐮 Коровка</h3>${betBar()}<div id="cwr" style="margin:10px 0">Полоса: 0 / 5 (1.0x)</div><button class="btn" onclick="runCow()">Шаг вперёд</button><button class="btn btn-green" onclick="takeCow()">Забрать</button>`;
+  if(id==='mines') b.innerHTML = `<h3>💣 Мины 5×5</h3>${betBar()}<div id="mg" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0"></div><button class="btn" onclick="runMines()">Новая игра</button><button class="btn btn-green" onclick="cashMines()">Забрать</button>`;
+  if(id==='plinko') b.innerHTML = `<h3>⚪ Плинко</h3>${betBar()}<div id="plr" style="margin:12px 0">Лунки: 2.5x | 1.2x | 0.5x | 1.2x | 5.0x</div><button class="btn" onclick="runPlinko()">Бросить шар</button>`;
 }
-function playStorm(spins){
-  let x2 = document.getElementById('s-2x').checked;
-  let cost = Math.round(bet * (x2 ? 1.5 : 1) * (spins > 1 ? 4 : 1));
-  if(st.bal < cost) return alert('Не хватает валюты!');
-  st.bal -= cost; let syms = ['💎','⚡','🔥','🍀','👑','🍇'], tot = 0, last = [];
-  for(let s=0; s<spins; s++){
-    let cnt = {}, mul = (Math.random() < (x2?0.3:0.15)) ? (Math.random()<0.5?2:5) : 1; last = [];
-    for(let i=0; i<30; i++){ let sm = syms[Math.floor(Math.random()*6)]; last.push(sm); cnt[sm] = (cnt[sm]||0)+1; }
-    let hit = Object.values(cnt).some(v => v >= 8);
-    if(hit) tot += Math.round(bet * 1.4 * mul);
-  }
-  document.getElementById('s-grid').innerHTML = last.map(x => `<div class="cell">${x}</div>`).join('');
-  st.bal += tot; logAct('Шторм', tot - cost); save();
-  document.getElementById('s-res').innerText = tot > 0 ? 'Выигрыш: +' + tot : 'Мимо!';
-}
-function playFlight(){
-  let sea = document.getElementById('f-sea').checked, cost = Math.round(bet * (sea ? 1.5 : 1));
-  if(st.bal < cost) return alert('Не хватает валюты!');
-  st.bal -= cost; let h = 50, bank = bet, evs = [['+50%',1.5,15],['×2',2,20],['+20',1,10],['🚀 -50%',0.5,-25],['÷2',0.5,-20]];
-  let e1 = evs[Math.floor(Math.random()*5)], e2 = evs[Math.floor(Math.random()*5)];
-  bank = Math.round(bank * e1[1] * e2[1]); h += e1[2] + e2[2];
-  let ok = h >= 40 || sea; let win = ok ? bank : 0;
-  st.bal += win; logAct('Рейс', win - cost); save();
-  document.getElementById('f-res').innerText = `События: ${e1[0]}, ${e2[0]} | Высота: ${h}м → ${ok ? 'Посадка! +' + win : 'Упал в океан!'}`;
-}
-function playUpg(){
-  if(st.bal < bet) return alert('Не хватает валюты!');
-  st.bal -= bet;
-  if(Math.random() < 0.5){ let w = Math.round(bet * 2.2); st.bal += w; logAct('Апгрейд', w - bet); document.getElementById('u-res').innerText = 'Успех! +' + w; }
-  else { logAct('Апгрейд', -bet); document.getElementById('u-res').innerText = 'Сгорело!'; }
+function endBet(nm, cost, win, ic){
+  st.turn += cost; st.rake += cost * (getLvl().rb / 100);
+  if(win > 0){ st.bal += win; addHist(nm, win - cost); pushLive(st.name, ic, win); }
+  else { st.loss += cost; addHist(nm + ': ставка', -cost); }
   save();
 }
-function startCrash(){
-  if(crashInt){ clearInterval(crashInt); crashInt = null; let w = Math.round(bet * crashMul); st.bal += w; logAct('Ракетка', w - bet); save(); document.getElementById('c-btn').innerText = 'Старт'; return; }
-  if(st.bal < bet) return alert('Не хватает валюты!');
-  st.bal -= bet; save(); crashMul = 1.00; let boom = 1.1 + Math.random() * 3.5;
-  document.getElementById('c-btn').innerText = 'Забрать!';
-  crashInt = setInterval(() => {
-    crashMul += 0.07; document.getElementById('c-mul').innerText = crashMul.toFixed(2) + 'x';
-    if(crashMul >= boom){ clearInterval(crashInt); crashInt = null; logAct('Ракетка', -bet); save(); document.getElementById('c-mul').innerText = '💥 Взрыв!'; document.getElementById('c-btn').innerText = 'Старт'; }
-  }, 150);
+function runStorm(sp){
+  let x2 = document.getElementById('s2x').checked, cost = Math.round(bet*(x2?1.5:1)*(sp>1?4:1));
+  if(st.bal < cost) return alert('Мало валюты!'); st.bal -= cost;
+  let syms = ['💎','⚡','🔥','🍀','👑','🍇'], tot = 0, last = [];
+  for(let s=0; s<sp; s++){
+    let cnt = {}, mul = (Math.random()<(x2?0.3:0.15))?(Math.random()<0.5?2:5):1; last = [];
+    for(let i=0; i<30; i++){ let sm = syms[Math.floor(Math.random()*6)]; last.push(sm); cnt[sm]=(cnt[sm]||0)+1; }
+    if(Object.values(cnt).some(v=>v>=8)) tot += Math.round(bet*1.4*mul);
+  }
+  document.getElementById('sg').innerHTML = last.map(x=>`<div style="background:#232946;padding:7px;border-radius:6px;text-align:center">${x}</div>`).join('');
+  endBet('Шторм', cost, tot, '⚡'); document.getElementById('sr').innerText = tot>0 ? 'Выигрыш: +' + tot : 'Мимо!';
 }
-function stepCow(){
-  if(cowStep === 0){ if(st.bal < bet) return alert('Мало валюты!'); st.bal -= bet; save(); }
-  if(Math.random() < 0.3){ cowStep = 0; logAct('Коровка', -bet); save(); document.getElementById('cw-res').innerText = '💥 Сбила машина!'; return; }
-  cowStep++; let m = (1 + cowStep * 0.4).toFixed(1);
-  document.getElementById('cw-res').innerText = `Полоса ${cowStep}/5 • Множитель ${m}x`;
-  if(cowStep === 5) takeCow();
+function runFlight(){
+  let sea = document.getElementById('fsea').checked, cost = Math.round(bet*(sea?1.5:1));
+  if(st.bal < cost) return alert('Мало валюты!'); st.bal -= cost;
+  let h = 50, bank = bet, ev = [['+50%',1.5,15],['×2',2,20],['+20',1,10],['🚀 -50%',0.5,-25],['÷2',0.5,-20]];
+  let a = ev[Math.floor(Math.random()*5)], b = ev[Math.floor(Math.random()*5)];
+  bank = Math.round(bank * a * b); h += a + b;
+  let ok = h >= 40 || sea, win = ok ? bank : 0; endBet('Рейс', cost, win, '✈️');
+  document.getElementById('fr').innerText = `${a}, ${b} | Высота ${h}м → ${ok ? 'Посадка! +' + win : 'Упал!'}`;
 }
-function takeCow(){ if(cowStep===0) return; let w = Math.round(bet * (1 + cowStep * 0.4)); st.bal += w; logAct('Коровка', w - bet); cowStep = 0; save(); document.getElementById('cw-res').innerText = 'Забрал +' + w; }
-function startMines(){
-  if(st.bal < bet) return alert('Мало валюты!');
-  st.bal -= bet; save(); mines = Array(25).fill(0); mOpen = 0; mActive = true;
-  while(mines.filter(x=>x===1).length < 4) mines[Math.floor(Math.random()*25)] = 1;
-  document.getElementById('m-grid').innerHTML = mines.map((_,i)=>`<button class="cell" onclick="hitMine(${i},this)">❓</button>`).join('');
+function runUpg(){ if(st.bal<bet) return alert('Мало валюты!'); st.bal-=bet; let w=Math.random()<0.5?Math.round(bet*2.2):0; endBet('Апгрейд',bet,w,'🔫'); document.getElementById('ur').innerText=w?'Успех! +'+w:'Сгорело!'; }
+function runCrash(){
+  if(crInt){ clearInterval(crInt); crInt=null; endBet('Ракетка',bet,Math.round(bet*crMul),'🚀'); document.getElementById('cb').innerText='Старт'; return; }
+  if(st.bal<bet) return alert('Мало валюты!'); st.bal-=bet; save(); crMul=1; let bm=1.1+Math.random()*3.5; document.getElementById('cb').innerText='Забрать!';
+  crInt=setInterval(()=>{ crMul+=0.07; document.getElementById('cm').innerText=crMul.toFixed(2)+'x'; if(crMul>=bm){ clearInterval(crInt); crInt=null; endBet('Ракетка',bet,0,'🚀'); document.getElementById('cm').innerText='💥 Взрыв!'; document.getElementById('cb').innerText='Старт'; } },150);
 }
-function hitMine(i, el){
-  if(!mActive || el.innerText !== '❓') return;
-  if(mines[i]===1){ el.innerText='💣'; mActive=false; logAct('Мины', -bet); save(); alert('Бум!'); }
-  else { el.innerText='⭐'; mOpen++; }
-}
-function cashMines(){ if(!mActive || mOpen===0) return; mActive=false; let w = Math.round(bet * (1 + mOpen * 0.25)); st.bal += w; logAct('Мины', w - bet); save(); alert('Забрал +' + w); }
-function playPlinko(){
-  if(st.bal < bet) return alert('Мало валюты!');
-  st.bal -= bet; let m = [2.5,1.2,0.5,1.2,5.0][Math.floor(Math.random()*5)];
-  let w = Math.round(bet * m); st.bal += w; logAct('Плинко', w - bet); save();
-  document.getElementById('pl-res').innerText = `Выпала лунка ${m}x → Выигрыш: ${w}`;
-}
-function renderBonus(){
-  let d = today(), dailyOk = st.daily !== d, bankReady = st.bank > 0 && st.bankDay && st.bankDay !== d;
+function runCow(){ if(cwStep===0){ if(st.bal<bet) return alert('Мало валюты!'); st.bal-=bet; save(); } if(Math.random()<0.3){ cwStep=0; endBet('Коровка',bet,0,'🐮'); document.getElementById('cwr').innerText='💥 Сбила машина!'; return; } cwStep++; document.getElementById('cwr').innerText=`Полоса ${cwStep}/5 • ${(1+cwStep*0.4).toFixed(1)}x`; if(cwStep===5) takeCow(); }
+function takeCow(){ if(!cwStep) return; endBet('Коровка',bet,Math.round(bet*(1+cwStep*0.4)),'🐮'); cwStep=0; document.getElementById('cwr').innerText='Забрал банк!'; }
+function runMines(){ if(st.bal<bet) return alert('Мало валюты!'); st.bal-=bet; save(); mnArr=Array(25).fill(0); mnOpen=0; mnOn=true; while(mnArr.filter(x=>x===1).length<4) mnArr[Math.floor(Math.random()*25)]=1; document.getElementById('mg').innerHTML=mnArr.map((_,i)=>`<button style="background:#232946;border:none;border-radius:8px;padding:10px 0;color:#fff" onclick="hitM(${i},this)">❓</button>`).join(''); }
+function hitM(i,el){ if(!mnOn||el.innerText!=='❓') return; if(mnArr[i]===1){ el.innerText='💣'; mnOn=false; endBet('Мины',bet,0,'💣'); alert('Бум!'); } else { el.innerText='⭐'; mnOpen++; } }
+function cashMines(){ if(!mnOn||!mnOpen) return; mnOn=false; endBet('Мины',bet,Math.round(bet*(1+mnOpen*0.25)),'💣'); alert('Забрал!'); }
+function runPlinko(){ if(st.bal<bet) return alert('Мало валюты!'); st.bal-=bet; let m=[2.5,1.2,0.5,1.2,5.0][Math.floor(Math.random()*5)]; endBet('Плинко',bet,Math.round(bet*m),'⚪'); document.getElementById('plr').innerText='Лунка '+m+'x!'; }
+function drawBonus(){
+  let l = getLvl(), d = today(), bOk = st.bank > 0 && st.bankDay && st.bankDay !== d;
   document.getElementById('p-bonus').innerHTML = `
-    <div class="card" style="margin-bottom:10px"><b>🎁 NFT-кейс за 2 друзей</b><p style="font-size:12px;margin:6px 0">Приглашено: ${st.friends} / 2</p>
-    <button class="btn" onclick="st.friends++;save();renderBonus()">Пригласить друга (+1)</button>
-    <button class="btn btn-g" ${st.friends<2?'disabled':''} onclick="st.friends-=2;st.bal+=350;logAct('NFT-кейс',350);save();renderBonus()">Открыть NFT (+350)</button></div>
-    <div class="card" style="margin-bottom:10px"><b>📅 Ежедневные кейсы (сброс в 00:00)</b>
-    <button class="btn" ${!dailyOk?'disabled':''} onclick="st.daily='${d}';st.bal+=120;logAct('Ежедневный бонус',120);save();renderBonus()">${dailyOk?'Забрать Подарки и Оружие (+120)':'Приходи после 00:00'}</button></div>
-    <div class="card" style="margin-bottom:10px"><b>🏦 Банк / Стейкинг +2.5% (лимит 300)</b><p style="font-size:12px;margin:6px 0">Вложено: ${st.bank} / 300 ${st.cur}</p>
-    <button class="btn" onclick="depBank()">Положить 100 ${st.cur}</button>
-    <button class="btn btn-g" ${!bankReady?'disabled':''} onclick="outBank()">Забрать с +2.5%</button></div>
-    <div class="card"><b>💸 Кэшбек 5% от проигрышей</b><p style="font-size:12px;margin:6px 0">Доступно: ${Math.floor(st.loss*0.05)} ${st.cur}</p>
-    <button class="btn btn-g" onclick="takeCb()">Забрать кэшбек</button></div>`;
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Ваши бонусы</h3><span style="color:#818cf8;font-size:13px" onclick="openVip()">VIP-клуб (${l.n}) ></span></div>
+    <div class="grid2">
+      <div class="card" style="margin:0"><div style="font-size:12px">Рейкбек <span style="color:#38bdf8">${l.rb}%</span></div><h3 style="margin:6px 0">${Math.floor(st.rake)} ${st.cur}</h3><button class="btn btn-dark" onclick="takeRb()">Забрать</button></div>
+      <div class="card" style="margin:0"><div style="font-size:12px">Кэшбек <span style="color:#f59e0b">${l.cb}%</span></div><h3 style="margin:6px 0">${Math.floor(st.loss*(l.cb/100))} ${st.cur}</h3><button class="btn btn-dark" onclick="takeCb()">Забрать</button></div>
+      <div class="card" style="margin:0"><div style="font-size:12px">Друзья (${st.friends}/2)</div><button class="btn btn-dark" onclick="st.friends++;save();drawBonus()">Пригласить +1</button><button class="btn" onclick="nav('cases',document.querySelectorAll('.nav button'))">NFT-кейс</button></div>
+      <div class="card" style="margin:0"><div style="font-size:12px">Стейкинг <span style="color:#10b981">2.5%</span></div><h3 style="margin:6px 0">${st.bank}/300</h3><button class="btn btn-dark" onclick="depSt()">+100</button><button class="btn btn-green" ${!bOk?'disabled':''} onclick="outSt()">Вывод</button></div>
+    </div>`;
 }
-function depBank(){ if(st.bal<100 || st.bank+100>300) return alert('Лимит 300 или мало средств!'); st.bal-=100; st.bank+=100; st.bankDay=today(); save(); renderBonus(); }
-function outBank(){ let w = Math.round(st.bank * 1.025); st.bal += w; st.bank = 0; logAct('Банк +2.5%', w); save(); renderBonus(); }
-function takeCb(){ let cb = Math.floor(st.loss * 0.05); if(cb<=0) return; st.bal += cb; st.loss = 0; logAct('Кэшбек', cb); save(); renderBonus(); }
-function renderProf(){
+function openVip(){ document.getElementById('m-vip').classList.add('open'); document.getElementById('vip-box').innerHTML = `<h3>Что дают уровни</h3><p style="font-size:12px;color:#94a3b8;margin-bottom:10px">Оборот: ${st.turn} ${st.cur}</p>` + LVLS.map(x=>`<div class="card" style="padding:10px"><div style="display:flex;justify-content:space-between"><b>${x.n}</b><span style="color:#818cf8">${x.rb}% рейкбек</span></div><div style="font-size:11px;color:#94a3b8">от ${x.min} оборота • кэшбек ${x.cb}%</div></div>`).join(''); }
+function takeRb(){ let v=Math.floor(st.rake); if(!v) return; st.bal+=v; st.rake-=v; addHist('Рейкбек',v); save(); drawBonus(); }
+function takeCb(){ let v=Math.floor(st.loss*(getLvl().cb/100)); if(!v) return; st.bal+=v; st.loss=0; addHist('Кэшбек',v); save(); drawBonus(); }
+function depSt(){ if(st.bal<100||st.bank+100>300) return alert('Лимит 300 или мало средств!'); st.bal-=100; st.bank+=100; st.bankDay=today(); save(); drawBonus(); }
+function outSt(){ let w=Math.round(st.bank*1.025); st.bal+=w; st.bank=0; addHist('Стейкинг +2.5%',w); save(); drawBonus(); }
+function drawProf(){
+  let l = getLvl();
   document.getElementById('p-prof').innerHTML = `
-    <div class="card" style="margin-bottom:10px"><b>🎟️ Промокод</b><input id="pr-inp" placeholder="START100 / BOSS250..."><button class="btn" onclick="usePromo()">Активировать</button></div>
-    <div class="card" style="margin-bottom:10px"><b>🎒 Инвентарь (${st.inv.length})</b>${st.inv.map((x,i)=>`<div class="log"><span>${x.n}</span><button class="btn btn-s" onclick="sellItem(${i})">Продать +${x.p}</button></div>`).join('')||'<p style="font-size:12px;color:#64748b;margin-top:6px">Пусто</p>'}</div>
-    <div class="card"><b>📜 История (последние 15)</b>${st.hist.map(x=>`<div class="log"><span>${x.t}</span><b style="color:${x.v>=0?'#4ade80':'#f87171'}">${x.v>=0?'+':''}${x.v}</b></div>`).join('')}</div>`;
+    <div class="card" onclick="openVip()"><b>${st.name}</b> • <span style="color:#818cf8">${l.n}</span><div style="font-size:12px;color:#94a3b8;margin-top:4px">Оборот: ${st.turn} ${st.cur} (нажми для VIP)</div></div>
+    <div class="card"><b>🎟️ Промокод</b><input id="pr-code" placeholder="START100 / BOSS250 / STORM500 / LEGEND99"><button class="btn" onclick="actPromo()">Активировать</button></div>
+    <div class="card"><b>🎒 Инвентарь (${st.inv.length})</b>${st.inv.map((x,i)=>`<div class="row"><span>${x.i} ${x.n}</span><button class="btn btn-dark" style="width:auto;margin:0;padding:5px 10px" onclick="sellIt(${i})">+${x.p}</button></div>`).join('')||'<p style="font-size:12px;color:#64748b;margin-top:6px">Пусто</p>'}</div>
+    <div class="card"><b>📜 Кошелёк • История</b>${st.hist.map(x=>`<div class="row"><div><div>${x.t}</div><span style="font-size:11px;color:#64748b">${x.d}</span></div><b style="color:${x.v>=0?'#10b981':'#ef4444'}">${x.v>=0?'+':''}${x.v} ${st.cur}</b></div>`).join('')}</div>`;
 }
-function usePromo(){
-  let c = document.getElementById('pr-inp').value.trim().toUpperCase(), map = {START100:100,BOSS250:250,STORM500:500,LEGEND99:999};
-  if(!map[c] || st.promos.includes(c)) return alert('Неверный или уже использованный код!');
-  st.promos.push(c); st.bal += map[c]; logAct('Промокод ' + c, map[c]); save(); renderProf();
+function actPromo(){ let c=document.getElementById('pr-code').value.trim().toUpperCase(), m={START100:100,BOSS250:250,STORM500:500,LEGEND99:999}; if(!m[c]||st.promos.includes(c)) return alert('Ошибка кода!'); st.promos.push(c); st.bal+=m[c]; addHist('Промокод '+c,m[c]); save(); drawProf(); }
+function sellIt(i){ let it=st.inv.splice(i,1); st.bal+=it.p; addHist('Продажа: '+it.n,it.p); save(); drawProf(); }
+function initHub(){
+  document.getElementById('live-bar').innerHTML = `<span class="live-tag">• LIVE</span>`;
+  pushLive('Микита','🚀',80); pushLive('Mickle','🌹',80); pushLive('SqWiZer','🎩',1591);
+  document.getElementById('hub-grid').innerHTML = GAMES.map(g=>`<div class="g-card" style="background:${g.bg}" onclick="openGame('${g.id}')"><div class="online">🟢 ${g.on} играют</div><b>${g.n}</b></div>`).join('');
+  topUI();
 }
-function sellItem(i){ let it = st.inv.splice(i,1)[0]; st.bal += it.p; logAct('Продажа ' + it.n, it.p); save(); renderProf(); }
-function initAll(){
-  document.getElementById('hub-list').innerHTML = GAMES.map(g=>`<div class="card" onclick="openGame('${g.id}')"><b>${g.n}</b><p style="font-size:11px;color:#94a3b8;margin-top:6px">${g.d}</p></div>`).join('');
-  renderTop();
-}
-if(!st.name) document.getElementById('name-modal').classList.add('open'); else initAll();
+if(!st.name) document.getElementById('m-name').classList.add('open'); else initHub();
 </script>
 </body>
 </html>
